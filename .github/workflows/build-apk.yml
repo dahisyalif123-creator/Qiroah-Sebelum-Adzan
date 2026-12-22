@@ -27,7 +27,15 @@ jobs:
           unzip QiroahSebelumAdzan_StarterAndroid.zip -d project
 
       - name: Build APK
-        run: gradle -p project assembleDebug
+        run:  |
+    for i in 1 2 3 4; do
+      echo "Percobaan build ke-$i"
+      if gradle -p project assembleDebug; then
+        exit 0.   fi
+      echo "Build gagal, menunggu sebelum mencoba lagi..."
+      sleep 90
+    done
+    exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
